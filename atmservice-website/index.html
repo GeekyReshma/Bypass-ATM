@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bypass ATM - Permission Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Bypass ATM Access System</h1>
+            <p class="subtitle">Permission Management Portal</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-button active" onclick="showTab('request')">Request Permission</button>
+            <button class="tab-button" onclick="showTab('pending')">Pending Requests</button>
+            <button class="tab-button" onclick="showTab('check')">Check Permission</button>
+        </nav>
+
+        <!-- Request Permission Tab -->
+        <div id="request-tab" class="tab-content active">
+            <div class="card">
+                <h2>Request Permission for Withdrawal</h2>
+                <form id="request-form">
+                    <div class="form-group">
+                        <label for="account-number">Account Number:</label>
+                        <input type="text" id="account-number" name="account_number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="requested-amount">Requested Amount ($):</label>
+                        <input type="number" id="requested-amount" name="requested_amount" step="0.01" min="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="requester-details">Requester Details:</label>
+                        <textarea id="requester-details" name="requester_details" rows="4" required 
+                                  placeholder="Enter details about who is requesting and why..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
+                </form>
+                <div id="request-result" class="result-message"></div>
+            </div>
+        </div>
+
+        <!-- Pending Requests Tab -->
+        <div id="pending-tab" class="tab-content">
+            <div class="card">
+                <h2>Pending Permission Requests</h2>
+                <button class="btn btn-secondary" onclick="loadPendingRequests()">Refresh</button>
+                <div id="pending-requests-container"></div>
+            </div>
+        </div>
+
+        <!-- Check Permission Tab -->
+        <div id="check-tab" class="tab-content">
+            <div class="card">
+                <h2>Check Active Permission</h2>
+                <form id="check-form">
+                    <div class="form-group">
+                        <label for="check-account-number">Account Number:</label>
+                        <input type="text" id="check-account-number" name="account_number" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Check Permission</button>
+                </form>
+                <div id="check-result" class="result-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
